@@ -3022,7 +3022,8 @@ a:hover{color:#8ff4ff;text-shadow:var(--shadow-cyan)}
 
 
 
-.post-card .excerpt{font-size:14px;color:var(--dim);line-height:1.8}
+.post-card .post-meta{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+.post-card .excerpt{font-size:14px;color:var(--dim);line-height:1.8;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 
 
 
@@ -30859,7 +30860,8 @@ function cardHTML(p){
 
 
 
-  const tags = p.tag ? p.tag.split(",").map(t=>`<span class="tag">${esc(t.trim())}</span>`).join("") : "";
+  const allTags = p.tag ? p.tag.split(",").map(t=>t.trim()).filter(Boolean) : [];
+  const tags = allTags.slice(0,2).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
 
 
 
