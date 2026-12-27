@@ -38038,97 +38038,23 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
 
-  var els = document.querySelectorAll(".hero-inner, .section, .about-strip, .post-grid");
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  var els = Array.prototype.filter.call(document.querySelectorAll(".hero-inner, .section, .about-strip, .post-grid"), function(el){
+    /* 超过一屏高的超大容器永不满足比例阈值，不参与浮现动画，避免整块内容永久停在 opacity:0 */
+    return el.offsetHeight > 0 && el.offsetHeight < window.innerHeight * 1.2;
+  });
   var io = new IntersectionObserver(function(entries){
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     entries.forEach(function(en){
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  }, {threshold:0.12});
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  }, {threshold:0.08});
   els.forEach(function(el){ el.classList.add("reveal"); io.observe(el); });
+  /* 兜底：任何仍在视口内却没浮现的块，1.5 秒后强制显示 */
+  setTimeout(function(){
+    document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight && r.bottom > 0){ el.classList.add("in"); }
+    });
+  }, 1500);
 
 
 
